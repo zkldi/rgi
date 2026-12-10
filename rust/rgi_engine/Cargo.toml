@@ -1,0 +1,31 @@
+[package]
+name = "rgi_engine"
+version = "0.1.0"
+edition.workspace = true
+
+[features]
+default = ["runtime"]
+runtime = ["dep:rgi_core", "dep:wasmi"]
+
+[dependencies]
+rgi_core = { workspace = true, optional = true }
+thiserror.workspace = true
+serde_json.workspace = true
+wasmi = { workspace = true, optional = true, features = ["std", "validate", "auto-dispatch", "deterministic"] }
+
+[dev-dependencies]
+brotli.workspace = true
+criterion = { workspace = true, features = ["html_reports"] }
+wat = { workspace = true }
+
+[[test]]
+name = "evaluate"
+required-features = ["runtime"]
+
+[[bench]]
+required-features = ["runtime"]
+name = "lr2"
+harness = false
+
+[lints]
+workspace = true

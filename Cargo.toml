@@ -1,0 +1,66 @@
+[workspace]
+resolver = "2"
+package.edition = "2024"
+members = ["rust/*", "rust_engines/*", "tools/inspector"]
+default-members = ["rust/*", "rust_engines/bms_engine_guts"]
+
+[workspace.dependencies]
+rgi_core = { path = "rust/rgi_core" }
+rgi_engine = { path = "rust/rgi_engine", default-features = false }
+brotli = "8"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+bms_engine_guts = { path = "rust_engines/bms_engine_guts" }
+criterion = "0.5.1"
+hex = "0.4"
+jsonschema = { version = "0.63.2", default-features = false }
+schemars = { version = "1", default-features = false }
+serde_with = "3"
+sha2 = "0.10"
+thiserror = "2"
+wasmi = { version = "2.0.1", default-features = false }
+wat = "1"
+
+[profile.release]
+strip = true
+lto = "thin"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+nursery = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+
+dbg_macro = "warn"
+tests_outside_test_module = "deny"
+todo = "warn"
+unimplemented = "warn"
+unwrap_used = "warn"
+
+manual_range_contains = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+use_self = "deny"
+new_without_default = "allow"
+missing_const_for_fn = "allow"
+option_if_let_else = "allow"
+map_unwrap_or = "allow"
+panic = "allow"
+redundant_pub_crate = "allow"
+doc_markdown = "allow"
+expect_used = "allow"
+cast_possible_wrap = "allow"
+match_same_arms = "allow"
+too_many_lines = "allow"
+redundant_closure_for_method_calls = "allow"
+multiple_crate_versions = "allow"
+significant_drop_tightening = "allow"
+too_long_first_doc_paragraph = "allow"
+cargo_common_metadata = "allow"
+
+[workspace.lints.rust]
+unqualified_local_imports = "deny"
+unreachable_pub = "warn"

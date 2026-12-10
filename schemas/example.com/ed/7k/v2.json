@@ -1,0 +1,94 @@
+{
+	"payload": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "integer",
+		"oneOf": [
+			{ "title": "Key 1 down / up", "enum": [0, 1] },
+			{ "title": "Key 2 down / up", "enum": [2, 3] },
+			{ "title": "Key 3 down / up", "enum": [4, 5] },
+			{ "title": "Key 4 down / up", "enum": [6, 7] },
+			{ "title": "Key 5 down / up", "enum": [8, 9] },
+			{ "title": "Key 6 down / up", "enum": [10, 11] },
+			{ "title": "Key 7 down / up", "enum": [12, 13] },
+			{ "title": "Scratch forward down / up", "enum": [14, 15] },
+			{ "title": "Scratch backward down / up", "enum": [16, 17] },
+			{ "title": "START down / up", "enum": [18, 19] },
+			{ "title": "SELECT down / up", "enum": [20, 21] }
+		]
+	},
+	"opts": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"required": ["playside", "input"],
+		"additionalProperties": false,
+		"not": { "required": ["arrange", "sranSeed"] },
+		"properties": {
+			"playside": { "enum": ["p1", "p2"] },
+			"input": { "description": "What was this played on.", "enum": ["bm", "kb"] },
+			"arrange": {
+				"description": "How columns are arranged (mirror = 7654321, rran = 3456712, ran = 4536271 etc) Repeats are disallowed, but I can't be bothered to represent that here.",
+				"type": "string",
+				"minLength": 7,
+				"maxLength": 7,
+				"pattern": "^[1-7]{7}$"
+			},
+			"sranSeed": {
+				"description": "S-RAN seed used by ED.",
+				"type": "integer",
+				"minimum": 0,
+				"maximum": 281474976710655
+			},
+			"branches": {
+				"description": "What #RANDOM branches to take.",
+				"type": "array",
+				"items": { "type": "integer", "minimum": 1 },
+				"default": []
+			},
+			"rate": {
+				"description": "How fast the chart was played back. non-1x should generally be interpreted as invalid.",
+				"type": "number",
+				"minimum": 0.5,
+				"maximum": 2,
+				"multipleOf": 0.01,
+				"default": 1
+			},
+			"removeMines": { "type": "boolean", "default": false },
+			"bpmGuide": {
+				"description": "User could see where bpm changes were.",
+				"type": "boolean",
+				"default": false
+			},
+			"constant": {
+				"description": "User had auto-lanecover on.",
+				"type": "boolean",
+				"default": false
+			}
+		}
+	},
+	"visual": {
+		"$schema": "https://json-schema.org/draft/2020-12/schema",
+		"type": "object",
+		"additionalProperties": false,
+		"properties": {
+			"hiSpeed": {
+				"description": "Starting hi-speed multiplier.",
+				"type": "number",
+				"minimum": 0.01,
+				"maximum": 20,
+				"default": 1
+			},
+			"sudFrac": {
+				"$ref": "#/$defs/fraction",
+				"default": 0.0
+			},
+			"hidFrac": {
+				"$ref": "#/$defs/fraction",
+				"default": 0
+			},
+			"liftFrac": { "$ref": "#/$defs/fraction", "default": 0 }
+		},
+		"$defs": {
+			"fraction": { "type": "number", "minimum": 0, "maximum": 1 }
+		}
+	}
+}

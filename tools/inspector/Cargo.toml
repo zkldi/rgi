@@ -1,0 +1,16 @@
+[package]
+name = "rgi_inspector"
+version = "0.1.0"
+edition.workspace = true
+publish = false
+
+[lib]
+path = "decoder.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+rgi_core.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true
